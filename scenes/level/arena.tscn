@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://gyql24fwib8u"]
+
+[ext_resource type="Texture2D" uid="uid://bod55c64uwadg" path="res://assets/environment/textures/prototype_dark.png" id="1_floor"]
+[ext_resource type="Texture2D" uid="uid://deemrlaoume8q" path="res://assets/environment/textures/prototype_orange.png" id="2_orange"]
+[ext_resource type="PackedScene" uid="uid://dbixp5xmfqh1w" path="res://scenes/level/карта11111.gltf" id="3_xvrx0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orange"]
+albedo_texture = ExtResource("2_orange")
+roughness = 0.78
+uv1_triplanar = true
+texture_filter = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_center_pad_outer"]
+material = SubResource("StandardMaterial3D_orange")
+top_radius = 8.0
+bottom_radius = 8.0
+height = 0.025
+radial_segments = 48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_texture = ExtResource("1_floor")
+roughness = 0.85
+uv1_triplanar = true
+texture_filter = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_center_pad_inner"]
+material = SubResource("StandardMaterial3D_floor")
+top_radius = 6.7
+bottom_radius = 6.7
+height = 0.035
+radial_segments = 48
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(100, 0.4, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(100, 0.4, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_boundary"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(100, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boundary"]
+size = Vector3(100, 3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_diagonal_wall"]
+material = SubResource("StandardMaterial3D_orange")
+size = Vector3(9, 2.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_diagonal_wall"]
+size = Vector3(9, 2.5, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_low_cover"]
+material = SubResource("StandardMaterial3D_orange")
+size = Vector3(6, 1.4, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_low_cover"]
+size = Vector3(6, 1.4, 2.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+material = SubResource("StandardMaterial3D_orange")
+top_radius = 1.5
+bottom_radius = 1.5
+height = 4.5
+radial_segments = 20
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pillar"]
+height = 4.5
+radius = 1.5
+
+[node name="Arena" type="Node3D" unique_id=139107703]
+
+[node name="Decoration" type="Node3D" parent="." unique_id=1812571351]
+
+[node name="CenterPadOuter" type="MeshInstance3D" parent="Decoration" unique_id=811999153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_center_pad_outer")
+
+[node name="CenterPadInner" type="MeshInstance3D" parent="Decoration" unique_id=1148247491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_center_pad_inner")
+
+[node name="Geometry" type="StaticBody3D" parent="." unique_id=403936689]
+collision_layer = 2
+collision_mask = 0
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Geometry" unique_id=1312072419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Geometry" unique_id=1562647391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="BoundaryNorthMesh" type="MeshInstance3D" parent="Geometry" unique_id=1884973210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -49.5)
+mesh = SubResource("BoxMesh_boundary")
+
+[node name="BoundaryNorthCollision" type="CollisionShape3D" parent="Geometry" unique_id=590225094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -49.5)
+shape = SubResource("BoxShape3D_boundary")
+
+[node name="BoundarySouthMesh" type="MeshInstance3D" parent="Geometry" unique_id=1742472827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 49.5)
+mesh = SubResource("BoxMesh_boundary")
+
+[node name="BoundarySouthCollision" type="CollisionShape3D" parent="Geometry" unique_id=1829602037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 49.5)
+shape = SubResource("BoxShape3D_boundary")
+
+[node name="BoundaryEastMesh" type="MeshInstance3D" parent="Geometry" unique_id=1345941044]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 49.5, 1.5, 0)
+mesh = SubResource("BoxMesh_boundary")
+
+[node name="BoundaryEastCollision" type="CollisionShape3D" parent="Geometry" unique_id=290969538]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 49.5, 1.5, 0)
+shape = SubResource("BoxShape3D_boundary")
+
+[node name="BoundaryWestMesh" type="MeshInstance3D" parent="Geometry" unique_id=211374459]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -49.5, 1.5, 0)
+mesh = SubResource("BoxMesh_boundary")
+
+[node name="BoundaryWestCollision" type="CollisionShape3D" parent="Geometry" unique_id=2027007761]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -49.5, 1.5, 0)
+shape = SubResource("BoxShape3D_boundary")
+
+[node name="DiagonalNortheastMesh" type="MeshInstance3D" parent="Geometry" unique_id=1281894832]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 16, 1.25, -16)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="DiagonalNortheastCollision" type="CollisionShape3D" parent="Geometry" unique_id=1737984994]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 16, 1.25, -16)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="DiagonalNorthwestMesh" type="MeshInstance3D" parent="Geometry" unique_id=1881146723]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -16, 1.25, -16)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="DiagonalNorthwestCollision" type="CollisionShape3D" parent="Geometry" unique_id=1842570658]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -16, 1.25, -16)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="DiagonalSoutheastMesh" type="MeshInstance3D" parent="Geometry" unique_id=1221083126]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 16, 1.25, 16)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="DiagonalSoutheastCollision" type="CollisionShape3D" parent="Geometry" unique_id=88027563]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 16, 1.25, 16)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="DiagonalSouthwestMesh" type="MeshInstance3D" parent="Geometry" unique_id=830097147]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -16, 1.25, 16)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="DiagonalSouthwestCollision" type="CollisionShape3D" parent="Geometry" unique_id=1457624426]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -16, 1.25, 16)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="OuterDiagonalNortheastMesh" type="MeshInstance3D" parent="Geometry" unique_id=1687853683]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 34, 1.25, -22)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="OuterDiagonalNortheastCollision" type="CollisionShape3D" parent="Geometry" unique_id=1420539673]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 34, 1.25, -22)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="OuterDiagonalNorthwestMesh" type="MeshInstance3D" parent="Geometry" unique_id=438100612]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -34, 1.25, -22)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="OuterDiagonalNorthwestCollision" type="CollisionShape3D" parent="Geometry" unique_id=1453570562]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -34, 1.25, -22)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="OuterDiagonalSoutheastMesh" type="MeshInstance3D" parent="Geometry" unique_id=1646939168]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 34, 1.25, 22)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="OuterDiagonalSoutheastCollision" type="CollisionShape3D" parent="Geometry" unique_id=745160486]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 34, 1.25, 22)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="OuterDiagonalSouthwestMesh" type="MeshInstance3D" parent="Geometry" unique_id=1926718490]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -34, 1.25, 22)
+mesh = SubResource("BoxMesh_diagonal_wall")
+
+[node name="OuterDiagonalSouthwestCollision" type="CollisionShape3D" parent="Geometry" unique_id=1032776543]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -34, 1.25, 22)
+shape = SubResource("BoxShape3D_diagonal_wall")
+
+[node name="LowCoverNorthMesh" type="MeshInstance3D" parent="Geometry" unique_id=125996062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -32)
+mesh = SubResource("BoxMesh_low_cover")
+
+[node name="LowCoverNorthCollision" type="CollisionShape3D" parent="Geometry" unique_id=765877237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -32)
+shape = SubResource("BoxShape3D_low_cover")
+
+[node name="LowCoverSouthMesh" type="MeshInstance3D" parent="Geometry" unique_id=1153463397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 32)
+mesh = SubResource("BoxMesh_low_cover")
+
+[node name="LowCoverSouthCollision" type="CollisionShape3D" parent="Geometry" unique_id=501596394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 32)
+shape = SubResource("BoxShape3D_low_cover")
+
+[node name="LowCoverEastMesh" type="MeshInstance3D" parent="Geometry" unique_id=1488812531]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 32, 0.7, 0)
+mesh = SubResource("BoxMesh_low_cover")
+
+[node name="LowCoverEastCollision" type="CollisionShape3D" parent="Geometry" unique_id=2076112756]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 32, 0.7, 0)
+shape = SubResource("BoxShape3D_low_cover")
+
+[node name="LowCoverWestMesh" type="MeshInstance3D" parent="Geometry" unique_id=95601675]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -32, 0.7, 0)
+mesh = SubResource("BoxMesh_low_cover")
+
+[node name="LowCoverWestCollision" type="CollisionShape3D" parent="Geometry" unique_id=13804916]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -32, 0.7, 0)
+shape = SubResource("BoxShape3D_low_cover")
+
+[node name="PillarNortheastMesh" type="MeshInstance3D" parent="Geometry" unique_id=472002174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.25, -40)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="PillarNortheastCollision" type="CollisionShape3D" parent="Geometry" unique_id=736528720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.25, -40)
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="PillarNorthwestMesh" type="MeshInstance3D" parent="Geometry" unique_id=417149150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.25, -40)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="PillarNorthwestCollision" type="CollisionShape3D" parent="Geometry" unique_id=1942395909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.25, -40)
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="PillarSoutheastMesh" type="MeshInstance3D" parent="Geometry" unique_id=130590951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.25, 40)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="PillarSoutheastCollision" type="CollisionShape3D" parent="Geometry" unique_id=423895410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 2.25, 40)
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="PillarSouthwestMesh" type="MeshInstance3D" parent="Geometry" unique_id=1696678074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.25, 40)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="PillarSouthwestCollision" type="CollisionShape3D" parent="Geometry" unique_id=1446467530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.25, 40)
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="blockbench_export" parent="Geometry" unique_id=1621015905 instance=ExtResource("3_xvrx0")]
